@@ -1,0 +1,9 @@
+{
+  "name": "datasay",
+  "version": "0.7.1",
+  "author": {
+    "name": "DataSay",
+    "url": "https://datasay.ai"
+  },
+  "description": "DataSay for Claude: the read-only data tools of your business (sales and P&L, ads, traffic, stock, returns) and the investigation skill: problems, possible reasons and actions for each team."
+}

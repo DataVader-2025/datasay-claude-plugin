@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "datasay": {
+      "type": "http",
+      "url": "https://datasay.ai/api/mcp"
+    }
+  }
+}

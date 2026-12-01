@@ -1,0 +1,15 @@
+{
+  "name": "datasay",
+  "owner": {
+    "name": "DataSay",
+    "url": "https://datasay.ai"
+  },
+  "description": "The DataSay plugin for Claude: the read-only data tools of your DataSay business and the investigation skill.",
+  "plugins": [
+    {
+      "name": "datasay",
+      "source": "./plugins/datasay",
+      "description": "The read-only data tools of your DataSay business (sales and P&L, ads, traffic, stock, returns) and the investigation skill."
+    }
+  ]
+}

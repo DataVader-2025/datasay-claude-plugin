@@ -11,14 +11,17 @@ The plugin cannot change data, settings or campaigns.
 
 ## Setup (Claude Pro or Max)
 
-1. In Claude, open **Customize > Plugins > Add > Add marketplace** and enter `DataVader-2025/datasay-claude-plugin`. Turn on **Sync automatically** to get new versions.
-2. Install the **datasay** plugin.
-3. Open the plugin's **Connectors** tab. Add the DataSay connector, then click **Connect** and sign in with your DataSay account.
+The step-by-step guide with screenshots is in [INSTALL.md](INSTALL.md). In short:
 
-In Claude Code, install it in one step:
+1. In the Claude desktop app, open **Plugins > Add > Add marketplace > Add from a repository**, enter `DataVader-2025/datasay-claude-plugin` and click **Sync**.
+2. Install the **Datasay** plugin.
+3. On the plugin page, under **Connectors**, click **Connect** next to **datasay** and sign in with your DataSay account.
+
+In Claude Code:
 
 ```
-/plugin install datasay --marketplace DataVader-2025/datasay-claude-plugin
+/plugin marketplace add DataVader-2025/datasay-claude-plugin
+/plugin install datasay@datasay
 ```
 
 Your DataSay account must have access to the DataSay tools. If the sign-in is refused, ask your DataSay contact.

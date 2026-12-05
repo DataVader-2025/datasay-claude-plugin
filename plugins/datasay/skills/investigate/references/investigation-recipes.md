@@ -65,11 +65,16 @@ Each recipe gives the calls, what to look for, and what the tools cannot show. "
 - The row type ASIN gives the SKU and the SKU name when a listing maps the ASIN to a SKU. Use only that SKU: do not join an ASIN to a SKU by its name.
 - Cannot show: search rank, the share of search.
 
-## 8. Briefing (when the person asks, or a finding has the same subject)
+## 8. Briefing (each time you call `list_findings`)
 
-- Call: `list_findings`. Its figures are as the Briefing saved them on its date.
-- To check a saved finding: `query` the same subject (the id that the finding gives), figure and period again. If the two values are different, state the two values and their dates. Give no reason for the difference: a finding can use a different rule from the tool.
-- The Briefing is not a full list of the problems of a business. An empty Briefing does not end the investigation.
+- Call: `list_findings`. Its figures are as the Briefing saved them on its date. A finding is a lead from a fixed period, made by a few fixed checks (the tool text names its kinds). It is not the full list of the problems of a business and not the state now.
+- Open the findings. When the question names no one finding (for example "what did the briefing find"), always open the largest finding by money, then the second and third largest; when your instructions give a limit of tool calls, open only the largest. Open at most five rows of each, and name the others in one line. When the person asks about one finding, open all its rows.
+- A stock finding is at its stock report date: read the stock now, with no `asOf`.
+- For each other finding, one `query`: by day, from the first day of its period to the last complete day of `describe_data`, with a filter on the ids of its rows (`sku` and `channel` for pnl, stock and returns; `adChannel` and `campaign` for ads). Do not calculate a date. Use only the pairs of its rows (each SKU with its own Channel, each campaign with its own Ad Channel): leave out the other result rows. A row with no ids is not in the published data: name it, and do not read it.
+- State what is different on the later days, with dates and figures. A row with no result on the later days had no spend or no sales on those days only when its source has data for those days: for a campaign, `query` ads by Ad Channel and day for its Ad Channel, and another campaign must have a row on those days; for a SKU, `describe_data` gives the last day with data of its Channel. When the source has no data for those days, say that its report has no data for those days. When the period ends on the last complete day, there are no later days: say that. With only one or two later days, give the dates and values with no rise or fall word. Never use "fixed", "resolved", "still" or "recovered" as a mark, and give no status mark.
+- If your value for the same row and period is different from the saved value, state the two values and their dates. Give no reason for the difference: a finding can use a different rule from the tool.
+- When the question names no one finding, then say in one sentence which kinds of problems the findings check (the tool text names them) and that other problems can exist.
+- Then do the modules that the findings do not cover (ads, stock, returns, fees). When your instructions give a limit of tool calls and the person did not ask for a review, offer those modules as one next question instead. An empty Briefing does not end the investigation.
 
 ## Walk from profit to cash
 

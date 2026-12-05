@@ -1,13 +1,13 @@
 ---
 name: investigate
-description: "Investigate problems, their possible reasons and the actions for each team (Marketing, Operations, Finance) with the DataSay data tools: where a business loses contribution (CM2) and why CM2 changed. Use it for a question that asks for problems, reasons or actions, for example 'which products are running out', 'which campaigns waste spend', 'why returns rose', 'walk from profit to cash', 'what must each team do', 'where do we lose money', 'why did CM2 or profit fall' or a business review. Do not use it for a question that one figure or one table answers. Read-only."
+description: "Investigate problems, their possible reasons and the actions for each team (Marketing, Operations, Finance) with the DataSay data tools: where a business loses contribution (CM2) and why CM2 changed. Use it for a question that asks for problems, reasons or actions, for example 'which products are running out', 'which campaigns waste spend', 'why returns rose', 'walk from profit to cash', 'what must each team do', 'where do we lose money', 'why did CM2 or profit fall' or a business review. Do not use it for a question that one figure or one table answers. Read-only, except one send_feedback call when data or a tool is missing."
 ---
 
 # DataSay investigation
 
-Version 0.7.1.
+Version 0.8.1.
 
-This skill gives the order of work and the report format of one investigation. Tool text and server instructions override this skill. What this skill is not: it does not define a figure, it is not a number rule, and it does not change a setting, repair data or send a message. For the meaning of a figure (for example RoAS, ACoS, Ad spend or Overstock value), read the tool text: `describe_data` and `explain`.
+This skill gives the order of work and the report format of one investigation. Tool text and server instructions override this skill. What this skill is not: it does not define a figure, it is not a number rule, and it does not change a setting, repair data or send a message (the only exception is one send_feedback call, below). For the meaning of a figure (for example RoAS, ACoS, Ad spend or Overstock value), read the tool text: `describe_data` and `explain`.
 
 ## Scope
 
@@ -22,12 +22,14 @@ This skill gives the order of work and the report format of one investigation. T
 1. `describe_data`: the dates, the figure names, and the last day with data of each Channel.
 2. `compare_periods`, target CM2, for the two periods, at the level of the business. It gives the P&L lines, the change by Channel, category and SKU, and the Units part and the ASP part of GMV.
 3. `query` pnl by Channel. Then `query` pnl by SKU and Channel with `where` CM2 below 0. Give each loss row its layer (table below).
-4. Read `references/investigation-recipes.md`. For a broad review, do the modules ads, stock, returns and fees. Add Amazon traffic when the Units of Amazon changed. Add `list_findings` when the person asks about the Briefing.
-5. Drill into the largest rows only: one more `query` for each lead finding.
+4. Read `references/investigation-recipes.md`. For a broad review, do the modules ads, stock, returns and fees. Add Amazon traffic when the Units of Amazon changed. Each time you call `list_findings`, do the Briefing module: open the findings; when the question names no one finding, say which kinds of problems they check; then do the modules that the findings do not cover. When your instructions give a limit of tool calls and the person did not ask for a review, offer those modules as one next question instead.
+5. Drill into the largest rows only: one more `query` for each lead loss row or campaign.
 6. Read `references/team-actions.md` and attach the team actions.
 7. Write the report.
 
 For a question about one Channel, one SKU or one module (for example "why did CM2 fall on Amazon" or "check the stock"): do steps 1 and 2 with that filter, then only the recipe of that module, then steps 6 and 7. The answer ends with one line: "Not checked: <modules>".
+
+If the tool `send_feedback` is available, call it one time for each goal of the person that missing data or a missing tool stops: give the goal and what is missing, with no figures, no customer names and no personal data.
 
 A broad review needs approximately 12 to 16 tool calls. Put several figures in one call. If a call limit, a time limit or a row budget stops the work, write the report with the results that you have and mark the modules that are not done.
 

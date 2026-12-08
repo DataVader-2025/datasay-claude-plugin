@@ -5,7 +5,7 @@ description: "Investigate problems, their possible reasons and the actions for e
 
 # DataSay investigation
 
-Version 0.8.2.
+Version 0.8.3.
 
 This skill gives the order of work and the report format of one investigation. Tool text and server instructions override this skill. What this skill is not: it does not define a figure, it is not a number rule, and it does not change a setting, repair data or send a message (the only exception is one send_feedback call, below). For the meaning of a figure (for example RoAS, ACoS, Ad spend or Overstock value), read the tool text: `describe_data` and `explain`.
 
@@ -15,7 +15,7 @@ This skill gives the order of work and the report format of one investigation. T
 - Period: use the period that the person gives. With no period, use `defaultPeriod` of `describe_data` (month to date). Compare it with the same days of the month before, for example 1 to 29 November with 1 to 29 October.
 - Stock: for stock now, give no `asOf`; the tool then uses the newest stock report of each Channel. Say the date of the stock report.
 - Channels: all Channels of the business. Rank by rupees of CM2.
-- Hero metric: when `describe_data` gives the hero metric NMV, use the (NMV) forms of TRoAS, AOV and Discount % (TRoAS (NMV), AOV (NMV), Discount % (NMV)), and TACoS (NMV) as Ad spend +GST ÷ NMV, and size by NMV, unless the person names GMV. Refund impact stays Returns ÷ GMV.
+- Hero metric: when `describe_data` gives the hero metric NMV, read TRoAS and AOV from their (NMV) figures (TRoAS (NMV), AOV (NMV)), take TACoS as Ad spend +GST ÷ NMV, and size by NMV, unless the person names GMV. In the report, write these NMV values as TRoAS, AOV and TACoS, with no "(NMV)". Say "on NMV" only when the person asks, or when the same report also gives a GMV value. Discount % stays Discounts ÷ GMV and Refund impact stays Returns ÷ GMV.
 - Do not ask the person to select checks, dates or thresholds. Do not set a target of your own for RoAS, a margin or a fee rate.
 
 ## Order of work
